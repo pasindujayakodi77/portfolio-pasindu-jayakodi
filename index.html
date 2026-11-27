@@ -5,174 +5,196 @@ html = r'''<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Pasindu Jayakodi — IT undergraduate seeking IT Support, Help Desk, and Technical Support opportunities.">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Pasindu Jayakodi — IT undergraduate pursuing opportunities in IT Support, Help Desk and Technical Support.">
   <title>Pasindu Jayakodi | IT Support Portfolio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    html { scroll-behavior: smooth; }
-    body { font-family: Inter, sans-serif; }
-    .mono { font-family: "DM Mono", monospace; }
-    .gradient-text {
-      background: linear-gradient(90deg, #67e8a5, #38bdf8);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .grid-bg {
-      background-image: linear-gradient(rgba(148,163,184,.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148,163,184,.055) 1px, transparent 1px);
-      background-size: 44px 44px;
-    }
-    .reveal { opacity: 0; transform: translateY(22px); transition: .7s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .focus-ring:focus-visible { outline: 2px solid #4ade80; outline-offset: 4px; }
+    :root { --bg:#0b1220; --panel:#111c2e; --muted:#91a0b5; --line:rgba(148,163,184,.16); --mint:#74e6bd; --blue:#8ab8ff; }
+    * { box-sizing:border-box; scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:#edf4fb; font-family:Manrope, sans-serif; }
+    .mono { font-family:"DM Mono",monospace; }
+    .mesh { background-image:radial-gradient(circle at 15% 15%,rgba(116,230,189,.10),transparent 28%),radial-gradient(circle at 85% 20%,rgba(138,184,255,.10),transparent 26%),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px); background-size:auto,auto,42px 42px,42px 42px; }
+    .glass { background:rgba(17,28,46,.76); border:1px solid var(--line); backdrop-filter:blur(18px); }
+    .gradient { background:linear-gradient(100deg,var(--mint),var(--blue)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .section-label { color:var(--mint); font:12px "DM Mono",monospace; letter-spacing:.16em; text-transform:uppercase; }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .65s ease,transform .65s ease; }
+    .reveal.show { opacity:1; transform:translateY(0); }
+    .card { background:linear-gradient(145deg,rgba(20,33,53,.92),rgba(13,22,37,.88)); border:1px solid var(--line); border-radius:18px; transition:transform .25s,border-color .25s,background .25s; }
+    .card:hover { transform:translateY(-4px); border-color:rgba(116,230,189,.42); }
+    .pill { display:inline-flex; align-items:center; border:1px solid rgba(148,163,184,.20); background:rgba(148,163,184,.07); color:#c7d5e7; border-radius:999px; padding:6px 11px; font-size:11px; }
+    .link { color:var(--mint); transition:color .2s; }
+    .link:hover { color:#c1ffe8; }
+    .navlink { color:#a8b5c7; transition:color .2s; }
+    .navlink:hover,.navlink.active { color:var(--mint); }
+    .btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:9px; background:var(--mint); color:#08131b; border-radius:10px; padding:13px 19px; font-weight:800; transition:transform .2s,background .2s; }
+    .btn-primary:hover { background:#a1f4d5; transform:translateY(-2px); }
+    .btn-secondary { display:inline-flex; align-items:center; justify-content:center; gap:9px; border:1px solid rgba(148,163,184,.25); color:#e5edf7; border-radius:10px; padding:13px 19px; font-weight:700; transition:border-color .2s,color .2s; }
+    .btn-secondary:hover { border-color:var(--mint); color:var(--mint); }
+    .timeline-dot { width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px rgba(116,230,189,.12); }
+    a:focus-visible,button:focus-visible { outline:2px solid var(--mint);outline-offset:4px; }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 selection:bg-emerald-300 selection:text-slate-950">
-  <div class="fixed inset-0 grid-bg pointer-events-none opacity-60"></div>
-  <div class="fixed -top-40 -right-40 w-96 h-96 bg-emerald-400/10 blur-3xl rounded-full pointer-events-none"></div>
-
-  <header class="fixed top-0 inset-x-0 z-50 bg-slate-950/85 backdrop-blur-xl border-b border-white/10">
-    <nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between" aria-label="Main navigation">
-      <a href="#home" class="mono font-medium text-lg focus-ring">&lt;<span class="text-emerald-400">PJ</span>/&gt;</a>
-      <button id="menuButton" class="md:hidden border border-white/15 rounded-lg px-3 py-2 text-sm" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
-      <div class="hidden md:flex items-center gap-7 text-sm text-slate-300">
-        <a class="hover:text-emerald-300" href="#about">About</a>
-        <a class="hover:text-emerald-300" href="#skills">Skills</a>
-        <a class="hover:text-emerald-300" href="#experience">Experience</a>
-        <a class="hover:text-emerald-300" href="#projects">Projects</a>
-        <a class="hover:text-emerald-300" href="#education">Education</a>
-        <a class="rounded-lg bg-emerald-400 px-4 py-2 font-semibold text-slate-950 hover:bg-emerald-300" href="#contact">Contact me</a>
+<body>
+  <div class="fixed inset-0 mesh pointer-events-none"></div>
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-white/10 bg-[#0b1220]/85 backdrop-blur-xl">
+    <nav class="max-w-6xl mx-auto px-5 h-[72px] flex items-center justify-between" aria-label="Main navigation">
+      <a href="#home" class="mono text-lg font-medium tracking-tight">&lt;<span class="text-emerald-300">PJ</span>/&gt;</a>
+      <div class="hidden md:flex items-center gap-7 text-[13px] font-semibold">
+        <a class="navlink" href="#about">About</a><a class="navlink" href="#skills">Skills</a>
+        <a class="navlink" href="#experience">Experience</a><a class="navlink" href="#projects">Projects</a>
+        <a class="navlink" href="#education">Education</a>
       </div>
+      <a href="#contact" class="hidden sm:inline-flex btn-primary !py-2.5 !px-4 !text-xs">Let's talk <span>↗</span></a>
+      <button id="menuBtn" class="md:hidden border border-white/15 rounded-lg px-3 py-2 text-sm" aria-expanded="false" aria-controls="mobileNav">Menu</button>
     </nav>
-    <div id="mobileMenu" class="hidden md:hidden px-5 pb-4 space-y-3 text-sm text-slate-300">
-      <a class="block" href="#about">About</a><a class="block" href="#skills">Skills</a>
-      <a class="block" href="#experience">Experience</a><a class="block" href="#projects">Projects</a>
-      <a class="block" href="#education">Education</a><a class="block" href="#contact">Contact</a>
+    <div id="mobileNav" class="hidden md:hidden px-5 pb-5 space-y-3 text-sm">
+      <a class="block navlink" href="#about">About</a><a class="block navlink" href="#skills">Skills</a>
+      <a class="block navlink" href="#experience">Experience</a><a class="block navlink" href="#projects">Projects</a>
+      <a class="block navlink" href="#education">Education</a><a class="block navlink" href="#contact">Contact</a>
     </div>
   </header>
 
   <main class="relative">
-    <section id="home" class="min-h-screen flex items-center pt-24 pb-16 px-5">
-      <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-[1.35fr_.65fr] gap-12 items-center">
+    <section id="home" class="min-h-screen flex items-center pt-28 pb-20 px-5">
+      <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-[1.2fr_.8fr] gap-12 items-center">
         <div>
-          <p class="mono text-emerald-300 text-sm mb-5">$ whoami <span class="text-slate-500">// IT support candidate</span></p>
-          <p class="text-slate-400 text-lg mb-3">Hello, I'm</p>
-          <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05]">Pasindu<br><span class="gradient-text">Jayakodi.</span></h1>
-          <h2 class="text-xl sm:text-2xl font-semibold mt-6 text-slate-200">IT Support | Help Desk | Technical Support</h2>
-          <p class="mt-5 max-w-2xl text-slate-400 leading-8">
-            Information Technology undergraduate with hands-on experience in customer service,
-            financial operations, documentation, and digital systems. Interested in helping users
-            resolve technical issues and keeping day-to-day IT operations running smoothly.
+          <div class="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/5 px-3 py-2 text-xs text-emerald-200 mb-7">
+            <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+            OPEN TO IT SUPPORT OPPORTUNITIES
+          </div>
+          <p class="text-slate-400 text-lg mb-2">Hello, I'm</p>
+          <h1 class="text-5xl sm:text-6xl lg:text-[76px] leading-[1.04] tracking-[-.055em] font-extrabold">Pasindu<br><span class="gradient">Jayakodi.</span></h1>
+          <p class="mt-7 text-xl sm:text-2xl font-bold text-slate-100">IT Support <span class="text-slate-600">/</span> Help Desk <span class="text-slate-600">/</span> Technical Support</p>
+          <p class="mt-5 max-w-2xl text-[15px] sm:text-base leading-8 text-slate-400">
+            Information Technology undergraduate with practical experience in financial services,
+            customer support, documentation, and digital systems. I enjoy solving problems,
+            supporting users, and learning how technology can make everyday work easier.
           </p>
           <div class="flex flex-wrap gap-3 mt-8">
-            <a href="#contact" class="focus-ring rounded-lg bg-emerald-400 px-6 py-3 font-semibold text-slate-950 hover:bg-emerald-300">Contact me <span aria-hidden="true">→</span></a>
-            <a href="#projects" class="focus-ring rounded-lg border border-white/20 px-6 py-3 font-semibold hover:border-emerald-300 hover:text-emerald-300">View projects</a>
-            <!-- Replace resume.pdf with your actual CV filename. -->
-            <a href="resume.pdf" download class="focus-ring rounded-lg border border-white/20 px-6 py-3 font-semibold hover:border-emerald-300 hover:text-emerald-300">Download CV ↓</a>
+            <a href="#contact" class="btn-primary">Contact me <span>↗</span></a>
+            <a href="#projects" class="btn-secondary">Explore my work <span>↓</span></a>
+            <a href="resume.pdf" download class="btn-secondary">Download CV <span>↓</span></a>
           </div>
-          <div class="flex flex-wrap gap-5 mt-9 text-sm text-slate-400">
-            <a class="hover:text-emerald-300" href="https://github.com/pasindujayakodi77" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a class="hover:text-emerald-300" href="https://www.linkedin.com/in/pasindu-jayakodi-55164831a/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a class="hover:text-emerald-300" href="mailto:pasindujaya687@gmail.com">Email ↗</a>
+          <div class="flex items-center gap-5 mt-9 text-sm text-slate-400">
+            <a class="link" href="https://github.com/pasindujayakodi77" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="link" href="https://www.linkedin.com/in/pasindu-jayakodi-55164831a/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="link" href="mailto:pasindujaya687@gmail.com">Email ↗</a>
           </div>
         </div>
-        <aside class="rounded-2xl border border-white/10 bg-slate-900/70 p-6 sm:p-8 shadow-2xl">
-          <div class="flex items-center gap-2 mb-6">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span><span class="mono text-xs text-slate-400">PROFILE_STATUS</span>
-            <span class="ml-auto mono text-xs text-emerald-300">OPEN TO OPPORTUNITIES</span>
+
+        <div class="relative max-w-md w-full mx-auto">
+          <div class="absolute -inset-4 rounded-[28px] border border-emerald-300/10 rotate-3"></div>
+          <div class="glass relative rounded-[24px] p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-center justify-between mb-7">
+              <span class="mono text-xs text-slate-500">PROFILE / 2026</span>
+              <span class="pill !text-emerald-200 !border-emerald-300/20">Available</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-300 to-blue-300 flex items-center justify-center text-slate-950 text-2xl font-extrabold">PJ</div>
+              <div><h2 class="font-extrabold text-xl">Pasindu Jayakodi</h2><p class="text-sm text-slate-400 mt-1">IT Undergraduate</p></div>
+            </div>
+            <div class="h-px bg-white/10 my-7"></div>
+            <div class="space-y-5">
+              <div><p class="section-label">Career direction</p><p class="font-bold mt-1">IT Support & Service Desk</p></div>
+              <div><p class="section-label">Education</p><p class="font-bold mt-1">Bachelor of Information Technology</p><p class="text-sm text-slate-400">University of Moratuwa</p></div>
+              <div><p class="section-label">Work experience</p><p class="font-bold mt-1">Gold Loan Officer</p><p class="text-sm text-slate-400">Vallibel Finance PLC</p></div>
+              <div><p class="section-label">Strengths</p><div class="flex flex-wrap gap-2 mt-3"><span class="pill">Customer service</span><span class="pill">Documentation</span><span class="pill">Problem-solving</span><span class="pill">IT knowledge</span></div></div>
+            </div>
+            <div class="mt-8 rounded-xl bg-white/[.04] border border-white/[.07] p-4 flex items-center gap-3">
+              <div class="text-emerald-300 text-xl">✳</div>
+              <p class="text-xs leading-5 text-slate-400">Combining technical learning with a people-first approach to support.</p>
+            </div>
           </div>
-          <div class="space-y-5">
-            <div><p class="text-xs uppercase tracking-widest text-slate-500">Career focus</p><p class="mt-1 font-semibold">IT Support & Service Desk</p></div>
-            <div class="border-t border-white/10 pt-5"><p class="text-xs uppercase tracking-widest text-slate-500">Education</p><p class="mt-1 font-semibold">Bachelor of Information Technology</p><p class="text-sm text-slate-400">University of Moratuwa</p></div>
-            <div class="border-t border-white/10 pt-5"><p class="text-xs uppercase tracking-widest text-slate-500">Professional experience</p><p class="mt-1 font-semibold">Gold Loan Officer</p><p class="text-sm text-slate-400">Vallibel Finance</p></div>
-            <div class="border-t border-white/10 pt-5"><p class="text-xs uppercase tracking-widest text-slate-500">Core strengths</p><div class="flex flex-wrap gap-2 mt-3"><span class="tag">Problem-solving</span><span class="tag">Customer service</span><span class="tag">Documentation</span><span class="tag">Adaptability</span></div></div>
-          </div>
-        </aside>
+        </div>
       </div>
     </section>
 
     <section id="about" class="reveal py-24 px-5 border-t border-white/5">
       <div class="max-w-6xl mx-auto">
-        <p class="mono text-emerald-300 text-sm">01 / ABOUT</p>
-        <h2 class="text-3xl sm:text-4xl font-bold mt-3">Reliable support starts with <span class="gradient-text">understanding people.</span></h2>
-        <div class="grid md:grid-cols-2 gap-10 mt-9">
+        <p class="section-label">01 / About me</p>
+        <div class="grid md:grid-cols-[.8fr_1.2fr] gap-12 mt-5">
+          <div><h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">Technology matters most when it <span class="gradient">helps people.</span></h2></div>
           <div class="text-slate-400 leading-8 space-y-4">
-            <p>I am an Information Technology undergraduate at the University of Moratuwa who enjoys solving problems, learning new technologies, and helping people use systems with confidence.</p>
-            <p>My experience in financial services has strengthened my customer communication, attention to detail, record handling, and ability to work responsibly with confidential information. Alongside this, my academic and personal projects have developed my understanding of software, databases, and web applications.</p>
-            <p>I am now looking to begin or grow my career in IT Support, Help Desk, Application Support, or Technical Support.</p>
+            <p>I am an Information Technology undergraduate at the University of Moratuwa, interested in IT support, help desk operations, and application support. I enjoy understanding issues, finding practical solutions, and communicating clearly with users.</p>
+            <p>My experience in financial services has helped me develop customer communication, accuracy, documentation, and the ability to handle records responsibly. My academic work and personal software projects have also strengthened my understanding of applications, databases, and troubleshooting through development.</p>
+            <p>I am looking for an opportunity where I can contribute, learn from experienced teams, and continue developing as an IT professional.</p>
           </div>
-          <div class="grid grid-cols-2 gap-4">
-            <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5"><p class="text-2xl font-bold text-emerald-300">IT</p><p class="text-sm text-slate-400 mt-2">Academic foundation</p></div>
-            <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5"><p class="text-2xl font-bold text-emerald-300">User-first</p><p class="text-sm text-slate-400 mt-2">Support mindset</p></div>
-            <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5"><p class="text-2xl font-bold text-emerald-300">Careful</p><p class="text-sm text-slate-400 mt-2">Data & documentation</p></div>
-            <div class="rounded-xl border border-white/10 bg-slate-900/60 p-5"><p class="text-2xl font-bold text-emerald-300">Curious</p><p class="text-sm text-slate-400 mt-2">Continuous learning</p></div>
-          </div>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4 mt-10">
+          <div class="card p-5"><p class="text-2xl">01</p><h3 class="font-bold mt-3">User focused</h3><p class="text-sm text-slate-400 mt-2 leading-6">Patient communication and a helpful approach to customer needs.</p></div>
+          <div class="card p-5"><p class="text-2xl">02</p><h3 class="font-bold mt-3">Detail oriented</h3><p class="text-sm text-slate-400 mt-2 leading-6">Careful handling of information, records, and documentation.</p></div>
+          <div class="card p-5"><p class="text-2xl">03</p><h3 class="font-bold mt-3">Always learning</h3><p class="text-sm text-slate-400 mt-2 leading-6">Building practical IT knowledge through study and projects.</p></div>
         </div>
       </div>
     </section>
 
     <section id="skills" class="reveal py-24 px-5 border-t border-white/5">
       <div class="max-w-6xl mx-auto">
-        <p class="mono text-emerald-300 text-sm">02 / SKILLS</p>
-        <h2 class="text-3xl sm:text-4xl font-bold mt-3">Technical & professional skills</h2>
-        <p class="text-slate-400 mt-4 max-w-2xl">A combination of IT knowledge and practical workplace skills relevant to support and service desk roles.</p>
+        <p class="section-label">02 / Skills</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-4">Skills I bring to the role</h2>
+        <p class="text-slate-400 mt-4 max-w-2xl leading-7">A practical mix of IT fundamentals, software knowledge, and transferable workplace skills. Skill levels are intentionally not overstated.</p>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-9">
-          <article class="skill-card"><h3>IT & User Support</h3><ul><li>Basic hardware and software troubleshooting</li><li>Windows and application support</li><li>Issue identification and problem-solving</li><li>Technical communication</li></ul></article>
-          <article class="skill-card"><h3>Systems & Data</h3><ul><li>Database fundamentals</li><li>Data entry and data management</li><li>Digital record keeping</li><li>Documentation and reporting</li></ul></article>
-          <article class="skill-card"><h3>Tools & Productivity</h3><ul><li>Microsoft Word and Excel</li><li>Google Workspace</li><li>Git and GitHub</li><li>Visual Studio Code</li></ul></article>
-          <article class="skill-card"><h3>Programming</h3><ul><li>JavaScript and TypeScript</li><li>Python, Java and C++</li><li>React and Node.js</li><li>HTML, CSS and Tailwind CSS</li></ul></article>
-          <article class="skill-card"><h3>Web & Databases</h3><ul><li>REST API fundamentals</li><li>MongoDB and SQL fundamentals</li><li>Responsive web development</li><li>Application testing and debugging</li></ul></article>
-          <article class="skill-card"><h3>Workplace Strengths</h3><ul><li>Customer service</li><li>Clear communication</li><li>Accuracy and confidentiality</li><li>Teamwork and adaptability</li></ul></article>
+          <article class="card p-6"><div class="text-2xl text-emerald-300">⌘</div><h3 class="font-extrabold text-lg mt-4">IT fundamentals</h3><ul class="text-sm text-slate-400 mt-3 space-y-2 leading-6"><li>• Basic hardware and software troubleshooting</li><li>• Windows and application fundamentals</li><li>• Issue identification and debugging</li><li>• IT concepts and system fundamentals</li></ul></article>
+          <article class="card p-6"><div class="text-2xl text-emerald-300">▤</div><h3 class="font-extrabold text-lg mt-4">Systems & data</h3><ul class="text-sm text-slate-400 mt-3 space-y-2 leading-6"><li>• Database fundamentals</li><li>• Data entry and data management</li><li>• Digital record keeping</li><li>• Documentation and reporting</li></ul></article>
+          <article class="card p-6"><div class="text-2xl text-emerald-300">▦</div><h3 class="font-extrabold text-lg mt-4">Office productivity</h3><ul class="text-sm text-slate-400 mt-3 space-y-2 leading-6"><li>• Microsoft Word and Excel</li><li>• Email and online collaboration</li><li>• Google Workspace</li><li>• File and information organization</li></ul></article>
+          <article class="card p-6"><div class="text-2xl text-emerald-300">〈〉</div><h3 class="font-extrabold text-lg mt-4">Programming</h3><ul class="text-sm text-slate-400 mt-3 space-y-2 leading-6"><li>• JavaScript and TypeScript</li><li>• Python, Java, and C++</li><li>• HTML, CSS, and React</li><li>• Node.js fundamentals</li></ul></article>
+          <article class="card p-6"><div class="text-2xl text-emerald-300">◈</div><h3 class="font-extrabold text-lg mt-4">Tools & platforms</h3><ul class="text-sm text-slate-400 mt-3 space-y-2 leading-6"><li>• Git and GitHub</li><li>• Visual Studio Code</li><li>• MongoDB and SQL fundamentals</li><li>• Browser developer tools</li></ul></article>
+          <article class="card p-6"><div class="text-2xl text-emerald-300">◎</div><h3 class="font-extrabold text-lg mt-4">Professional skills</h3><ul class="text-sm text-slate-400 mt-3 space-y-2 leading-6"><li>• Customer service</li><li>• Clear communication</li><li>• Accuracy and confidentiality</li><li>• Teamwork and adaptability</li></ul></article>
         </div>
-        <p class="text-xs text-slate-500 mt-5">Keep only the skills you can confidently discuss and demonstrate in an interview.</p>
       </div>
     </section>
 
     <section id="experience" class="reveal py-24 px-5 border-t border-white/5">
       <div class="max-w-6xl mx-auto">
-        <p class="mono text-emerald-300 text-sm">03 / EXPERIENCE</p>
-        <h2 class="text-3xl sm:text-4xl font-bold mt-3">Professional experience</h2>
-        <article class="mt-9 rounded-2xl border border-white/10 bg-slate-900/60 p-6 sm:p-8">
-          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-            <div><h3 class="text-xl font-bold">Gold Loan Officer</h3><p class="text-emerald-300 mt-1">Vallibel Finance PLC</p></div>
-            <span class="mono text-xs text-slate-500">Financial Services</span>
-          </div>
-          <ul class="list-disc pl-5 mt-6 space-y-3 text-slate-400 leading-7">
-            <li>Assist customers and support day-to-day branch operations in a professional manner.</li>
-            <li>Handle customer documentation and transaction-related records with accuracy and confidentiality.</li>
-            <li>Work with financial systems and maintain organized information for operational activities.</li>
-            <li>Develop communication, attention to detail, responsibility, and issue-handling skills in a customer-facing environment.</li>
-          </ul>
-          <p class="text-xs text-slate-500 mt-5">Add your exact employment dates and adjust these duties to match your actual responsibilities.</p>
-        </article>
+        <p class="section-label">03 / Experience</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-4">Professional experience</h2>
+        <div class="mt-9 grid md:grid-cols-[180px_1fr] gap-7">
+          <div class="mono text-xs text-slate-500">FINANCIAL SERVICES<br><span class="text-emerald-300">VALLIBEL FINANCE</span></div>
+          <article class="card p-6 sm:p-8">
+            <div class="flex flex-wrap justify-between gap-3 items-start"><div><h3 class="text-xl font-extrabold">Gold Loan Officer</h3><p class="text-slate-400 mt-1">Vallibel Finance PLC</p></div><span class="pill">Customer-facing role</span></div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-400 leading-7">
+              <li class="flex gap-3"><span class="text-emerald-300">✓</span><span>Support customers and assist with day-to-day branch operations in a professional manner.</span></li>
+              <li class="flex gap-3"><span class="text-emerald-300">✓</span><span>Handle customer documentation and transaction-related records with accuracy and confidentiality.</span></li>
+              <li class="flex gap-3"><span class="text-emerald-300">✓</span><span>Work with financial systems and maintain organized information for operational activities.</span></li>
+              <li class="flex gap-3"><span class="text-emerald-300">✓</span><span>Apply communication, attention to detail, and responsible issue handling in a customer-facing environment.</span></li>
+            </ul>
+            <p class="text-xs text-slate-500 mt-6">Add your exact employment dates and edit these points to reflect your actual day-to-day duties.</p>
+          </article>
+        </div>
       </div>
     </section>
 
     <section id="projects" class="reveal py-24 px-5 border-t border-white/5">
       <div class="max-w-6xl mx-auto">
-        <p class="mono text-emerald-300 text-sm">04 / PROJECTS</p>
-        <h2 class="text-3xl sm:text-4xl font-bold mt-3">Projects & practical IT work</h2>
-        <p class="text-slate-400 mt-4 max-w-2xl">These projects demonstrate practical software skills, debugging, working with data, and learning unfamiliar tools.</p>
+        <p class="section-label">04 / Projects</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-4">Practical technical work</h2>
+        <p class="text-slate-400 mt-4 max-w-2xl leading-7">My development projects show how I approach problems, work with applications and data, and learn new technologies.</p>
         <div class="grid md:grid-cols-2 gap-5 mt-9">
-          <article class="project-card">
-            <div class="flex items-center justify-between gap-3"><span class="mono text-xs text-emerald-300">WEB APPLICATION</span><span class="text-xs text-slate-500">01</span></div>
-            <h3>Student Planner</h3><p>A student productivity application for organizing tasks, schedules, and academic activities.</p>
-            <div class="flex flex-wrap gap-2 mt-4"><span class="tag">React</span><span class="tag">Tailwind CSS</span><span class="tag">Vercel</span></div>
-            <div class="flex gap-5 mt-6 text-sm"><a href="https://github.com/pasindujayakodi77/olevelstudentplanner" target="_blank" rel="noopener noreferrer">Source code ↗</a><a href="https://studentplanner-beta.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a></div>
+          <article class="card p-6 sm:p-7">
+            <div class="flex justify-between items-center"><span class="section-label !text-[10px]">01 / Student productivity</span><span class="text-slate-600 mono text-xs">WEB APP</span></div>
+            <h3 class="text-2xl font-extrabold mt-5">Student Planner</h3>
+            <p class="text-sm text-slate-400 leading-7 mt-3">A student productivity application for organizing tasks, schedules, and academic activities.</p>
+            <div class="flex flex-wrap gap-2 mt-5"><span class="pill">React</span><span class="pill">Tailwind CSS</span><span class="pill">Vercel</span></div>
+            <div class="flex gap-5 mt-7 text-sm"><a class="link" href="https://github.com/pasindujayakodi77/olevelstudentplanner" target="_blank" rel="noopener noreferrer">Source code ↗</a><a class="link" href="https://studentplanner-beta.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a></div>
           </article>
-          <article class="project-card">
-            <div class="flex items-center justify-between gap-3"><span class="mono text-xs text-emerald-300">WEB APPLICATION</span><span class="text-xs text-slate-500">02</span></div>
-            <h3>Shop Web App</h3><p>An e-commerce frontend featuring product displays, browsing flows, and responsive user interfaces.</p>
-            <div class="flex flex-wrap gap-2 mt-4"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">Vercel</span></div>
-            <div class="flex gap-5 mt-6 text-sm"><a href="https://github.com/pasindujayakodi77/frontend-shop-web-app" target="_blank" rel="noopener noreferrer">Source code ↗</a><a href="https://frontend-shop-web-app.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a></div>
+          <article class="card p-6 sm:p-7">
+            <div class="flex justify-between items-center"><span class="section-label !text-[10px]">02 / E-commerce</span><span class="text-slate-600 mono text-xs">WEB APP</span></div>
+            <h3 class="text-2xl font-extrabold mt-5">Shop Web App</h3>
+            <p class="text-sm text-slate-400 leading-7 mt-3">An e-commerce frontend with product displays, browsing flows, and responsive user interfaces.</p>
+            <div class="flex flex-wrap gap-2 mt-5"><span class="pill">React</span><span class="pill">JavaScript</span><span class="pill">Vercel</span></div>
+            <div class="flex gap-5 mt-7 text-sm"><a class="link" href="https://github.com/pasindujayakodi77/frontend-shop-web-app" target="_blank" rel="noopener noreferrer">Source code ↗</a><a class="link" href="https://frontend-shop-web-app.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a></div>
           </article>
-          <article class="project-card md:col-span-2">
-            <div class="flex items-center justify-between gap-3"><span class="mono text-xs text-emerald-300">WEB PROJECT</span><span class="text-xs text-slate-500">03</span></div>
-            <h3>Wealth</h3><p>A finance-focused web experience built to present information through a clean, responsive interface.</p>
-            <div class="flex flex-wrap gap-2 mt-4"><span class="tag">JavaScript</span><span class="tag">Tailwind CSS</span><span class="tag">Vercel</span></div>
-            <div class="flex gap-5 mt-6 text-sm"><a href="https://github.com/pasindujayakodi77/wealth" target="_blank" rel="noopener noreferrer">Source code ↗</a><a href="https://wealth-nine-sepia.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a></div>
+          <article class="card p-6 sm:p-7 md:col-span-2">
+            <div class="flex justify-between items-center"><span class="section-label !text-[10px]">03 / Finance web experience</span><span class="text-slate-600 mono text-xs">WEB PROJECT</span></div>
+            <h3 class="text-2xl font-extrabold mt-5">Wealth</h3>
+            <p class="text-sm text-slate-400 leading-7 mt-3 max-w-3xl">A finance-focused web experience designed to present information through a clean and responsive interface.</p>
+            <div class="flex flex-wrap gap-2 mt-5"><span class="pill">JavaScript</span><span class="pill">Tailwind CSS</span><span class="pill">Vercel</span></div>
+            <div class="flex gap-5 mt-7 text-sm"><a class="link" href="https://github.com/pasindujayakodi77/wealth" target="_blank" rel="noopener noreferrer">Source code ↗</a><a class="link" href="https://wealth-nine-sepia.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a></div>
           </article>
         </div>
       </div>
@@ -180,81 +202,74 @@ html = r'''<!DOCTYPE html>
 
     <section id="education" class="reveal py-24 px-5 border-t border-white/5">
       <div class="max-w-6xl mx-auto">
-        <p class="mono text-emerald-300 text-sm">05 / EDUCATION</p>
-        <h2 class="text-3xl sm:text-4xl font-bold mt-3">Education & qualifications</h2>
-        <div class="mt-9 space-y-4">
-          <article class="rounded-xl border border-white/10 bg-slate-900/60 p-6">
-            <p class="mono text-xs text-emerald-300">UNDERGRADUATE</p>
-            <h3 class="text-lg font-bold mt-2">Bachelor of Information Technology</h3>
-            <p class="text-slate-400 mt-1">University of Moratuwa</p>
-          </article>
-          <article class="rounded-xl border border-white/10 bg-slate-900/60 p-6">
-            <p class="mono text-xs text-emerald-300">ADDITIONAL QUALIFICATION</p>
-            <h3 class="text-lg font-bold mt-2">External English Diploma</h3>
-            <p class="text-slate-400 mt-1">Rajarata University</p>
-          </article>
+        <p class="section-label">05 / Education</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-4">Education</h2>
+        <div class="mt-9 max-w-3xl space-y-5">
+          <div class="flex gap-5">
+            <div class="pt-2"><div class="timeline-dot"></div></div>
+            <article class="card p-6 flex-1"><p class="section-label !text-[10px]">2022 — Present</p><h3 class="font-extrabold text-lg mt-2">Bachelor of Information Technology</h3><p class="text-slate-400 mt-1">University of Moratuwa</p><p class="text-sm text-slate-500 mt-3">Undergraduate studies covering core information technology and software development subjects.</p></article>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="contact" class="reveal py-24 px-5 border-t border-white/5">
-      <div class="max-w-4xl mx-auto text-center">
-        <p class="mono text-emerald-300 text-sm">06 / CONTACT</p>
-        <h2 class="text-3xl sm:text-5xl font-bold mt-3">Let's solve problems <span class="gradient-text">together.</span></h2>
-        <p class="text-slate-400 leading-8 max-w-2xl mx-auto mt-5">I am interested in IT Support, Help Desk, Application Support, and Technical Support opportunities. Feel free to contact me about a suitable role.</p>
-        <div class="flex flex-wrap justify-center gap-3 mt-8">
-          <a class="contact-link" href="mailto:pasindujaya687@gmail.com">pasindujaya687@gmail.com</a>
-          <a class="contact-link" href="https://www.linkedin.com/in/pasindu-jayakodi-55164831a/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a class="contact-link" href="https://github.com/pasindujayakodi77" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <div class="max-w-5xl mx-auto">
+        <div class="rounded-3xl border border-emerald-300/15 bg-gradient-to-br from-emerald-300/[.09] via-slate-900/80 to-blue-300/[.08] p-8 sm:p-12 text-center">
+          <p class="section-label">06 / Get in touch</p>
+          <h2 class="text-3xl sm:text-5xl font-extrabold mt-4">Let's make technology <span class="gradient">work better.</span></h2>
+          <p class="text-slate-400 leading-8 max-w-2xl mx-auto mt-5">I am interested in IT Support, Help Desk, Application Support, and Technical Support opportunities. If you have a suitable opening, I'd be happy to hear from you.</p>
+          <div class="flex flex-wrap justify-center gap-3 mt-8">
+            <a class="btn-primary" href="mailto:pasindujaya687@gmail.com?subject=IT%20Support%20Opportunity">Email me ↗</a>
+            <a class="btn-secondary" href="https://www.linkedin.com/in/pasindu-jayakodi-55164831a/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+          </div>
+          <p class="text-sm text-slate-500 mt-7">pasindujaya687@gmail.com</p>
         </div>
-        <a href="mailto:pasindujaya687@gmail.com?subject=IT%20Support%20Opportunity" class="inline-block mt-8 rounded-lg bg-emerald-400 px-7 py-3 font-semibold text-slate-950 hover:bg-emerald-300">Email me</a>
       </div>
     </section>
   </main>
 
-  <footer class="relative border-t border-white/10 py-7 px-5 text-center text-sm text-slate-500">
+  <footer class="relative border-t border-white/10 py-7 px-5 text-center text-xs text-slate-500">
     <p>Designed & built by <span class="text-emerald-300">Pasindu Jayakodi</span> · 2026</p>
   </footer>
 
-  <style>
-    .tag { display:inline-block; border:1px solid rgba(148,163,184,.2); background:rgba(15,23,42,.8); color:#a7f3d0; border-radius:999px; padding:5px 10px; font-size:11px; }
-    .skill-card { border:1px solid rgba(255,255,255,.1); background:rgba(15,23,42,.65); border-radius:14px; padding:23px; }
-    .skill-card h3 { color:#6ee7b7; font-weight:700; font-size:17px; margin-bottom:14px; }
-    .skill-card ul { color:#94a3b8; font-size:14px; line-height:2; list-style:disc; padding-left:18px; }
-    .project-card { border:1px solid rgba(255,255,255,.1); background:rgba(15,23,42,.65); border-radius:14px; padding:25px; }
-    .project-card h3 { font-size:22px; font-weight:700; margin-top:18px; }
-    .project-card p { color:#94a3b8; line-height:1.8; margin-top:9px; }
-    .project-card a { color:#6ee7b7; }
-    .project-card a:hover { color:#a7f3d0; }
-    .contact-link { border:1px solid rgba(255,255,255,.15); border-radius:9px; padding:11px 15px; font-size:14px; color:#cbd5e1; }
-    .contact-link:hover { border-color:#6ee7b7; color:#6ee7b7; }
-  </style>
   <script>
-    const menuButton = document.getElementById('menuButton');
-    const mobileMenu = document.getElementById('mobileMenu');
-    menuButton.addEventListener('click', () => {
-      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-      menuButton.setAttribute('aria-expanded', String(!isOpen));
-      mobileMenu.classList.toggle('hidden', isOpen);
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    menuBtn.addEventListener('click', () => {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+      mobileNav.classList.toggle('hidden', expanded);
     });
-    mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      mobileMenu.classList.add('hidden');
-      menuButton.setAttribute('aria-expanded', 'false');
+    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileNav.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
     }));
-    const observer = new IntersectionObserver(entries => {
+
+    const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
+          entry.target.classList.add('show');
+          revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(section => observer.observe(section));
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const navLinks = [...document.querySelectorAll('.navlink')];
+    const activeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    sections.forEach(section => activeObserver.observe(section));
   </script>
 </body>
-</html>
-'''
+</html>'''
 
-path = Path("/mnt/data/pasindu_it_support_portfolio.html")
-path.write_text(html, encoding="utf-8")
-print(f"Created: {path}")
+out = Path("/mnt/data/pasindu_it_support_portfolio_modern.html")
+out.write_text(html, encoding="utf-8")
+print(f"Created {out} ({out.stat().st_size:,} bytes)")
